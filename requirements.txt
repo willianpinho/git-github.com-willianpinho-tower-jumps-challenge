@@ -1,0 +1,20 @@
+# Tower Jumps Detection System Requirements
+
+# Core Data Processing
+pandas>=1.5.0
+numpy>=1.21.0
+
+# Machine Learning & Clustering
+scikit-learn>=1.1.0
+
+# Geographic Calculations
+geopy>=2.3.0
+
+# Optional UI Dependencies
+# tkinter is included with Python standard library
+
+# Development & Testing
+pytest>=7.0.0
+pytest-cov>=4.0.0
+black>=22.0.0
+flake8>=5.0.0

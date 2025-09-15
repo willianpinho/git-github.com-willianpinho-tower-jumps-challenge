@@ -1,0 +1,35 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww28600\viewh16060\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 Tower Jumps\
+\
+A mobile carrier (e.g., AT&T, Verizon, T-Mobile) tracks a subscriber\'92s location using a method called cell tower triangulation, a method for determining the location of a phone by measuring the time it takes for a signal to travel between the phone and multiple cell towers. Cell tower triangulation, unlike GPS, is not very precise. Consider a subscriber who lives very close to a state or country border. The subscriber uses a mobile application that needs to accurately record the state or country that the subscriber is physically located in. The application does not use GPS to minimize battery consumption on the device, but instead only has access to locations based on cell tower triangulation. In such a scenario, the application may receive location data from cellphone towers located in more than one state or country making it appear that the subscriber was in two places at the same time.\
+\
+You are developing an application that estimates which state (or country) a subscriber may be in during different time intervals during the day, and an indicator that expresses the confidence in the estimated location.\
+\
+To help with the assignment, attached is a data file that provides location data for a single subscriber, John Doe. John Doe has a home very close to the border of NY and CT and so experiences a ping-pong of locations recorded across state borders. As an example refer to Feb 8, 2022 data in the attached data file. Clearly the subscriber cannot be going back and forth between NY and CT so quickly. But what should the application tell the subscriber? Where are they?  \
+\
+Carriers determine location of a subscriber based on a number of factors including distance from the cell-phone tower, strength of the signal, humidity, temperature, proximity to a water body etc. The data set provided is only one example. The same subscriber could be in the same actual physical location, but could have had a different set of cell tower readings. Your solution should contemplate these different scenarios.  \
+\
+\'91Page Number\'92 and \'91Item Number\'92 refer to the page and the line item from the data report. \'91Record Type\'92 refers to whether the data is captured by the carrier as a result of a connection that the mobile device made with the carrier for making/receiving a phone call, data or SMS.\
+\
+The focus of this assignment is to understand how you think. What is most important it to demonstrate your thinking about the logic you use to determine whether a location is a Tower Jump location or not. It is ok to ask questions; feel free to send a WhatsApp to +1 949.468.7885 so I can get back to you quickly. \
+\
+Implement in Python with a simple UI. Provide the output file together with the code. \expnd0\expndtw0\kerning0
+As a bonus, provide a simple React app that displays the results of your analysis\kerning1\expnd0\expndtw0 \
+\
+\
+Feature: Determine Location and Confidence Level\
+\
+  Scenario: Provide a list of time periods and whether the state the person was in was a Tower Jump or not, and the associated confidence level\
+    Given a set of data points with longitude, latitude, timestamp, and current state\
+    When the data points are processed\
+    Then a .csv report should be provided with a list of time periods\
+	And the state where the person was located during that interval\
+	And if the state was a tower jump or not (yes/no)\
+           And the confidence level expressed as a percentage\
+    No records should be deleted from the output file		}
